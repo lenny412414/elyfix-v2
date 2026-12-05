@@ -1,0 +1,12 @@
+ELYFIX - Anleitung
+==================
+1. Auf fabricmc.net/develop: Minecraft 1.21.11, Mod Name "ElyFix", Package "com.example.elyfix", "Download Template", ZIP entpacken.
+2. Den Ordner "src" aus dieser ZIP in den entpackten Template-Ordner kopieren (Ordner zusammenfuehren / ersetzen).
+3. Vom Template die Dateien unter src/main/java/... loeschen, die NICHT ElyFixClient.java sind (z.B. ExampleMod.java, Mixins).
+4. In src/main/resources/fabric.mod.json eintragen:
+     "environment": "client",
+     "entrypoints": { "client": ["com.example.elyfix.ElyFixClient"] }
+   Falls im Template ein "mixins"-Eintrag steht, den entfernen.
+5. Terminal im Ordner oeffnen: gradlew build
+6. Die .jar aus build/libs (ohne "-sources") in den mods-Ordner legen, zusammen mit der Fabric API.
+Standardtaste: R (aenderbar in Steuerung > ElyFix)
