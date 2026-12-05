@@ -1,0 +1,36 @@
+name: Build Minecraft Mod
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Code herunterladen
+        uses: actions/checkout@v4
+
+      - name: Java 21 einrichten
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Gradle ausfÃ¼hrbar machen
+        run: chmod +x gradlew
+
+      - name: Mod kompilieren (Build)
+        run: ./gradlew build
+
+      - name: Fertige Mod-JAR hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: elyfix-mod
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+            !build/libs/*-dev.jar
